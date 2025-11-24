@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Team Virtues Map</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #111827;
+      --card: #020617;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56,189,248,0.12);
+      --accent-2: #a855f7;
+      --text-main: #e5e7eb;
+      --text-soft: #9ca3af;
+      --border-soft: #1f2937;
+      --pill-bg: #020617;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1e293b 0, #020617 55%);
+      color: var(--text-main);
+      padding: 32px;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto 64px auto;
+    }
+
+    h1, h2, h3, h4 {
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      margin-bottom: 24px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.4);
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      background: rgba(15,23,42,0.9);
+    }
+
+    .pill--accent {
+      border-color: rgba(56,189,248,0.7);
+      color: #e0f2fe;
+      background: var(--accent-soft);
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(15,23,42,0.96), rgba(15,23,42,0.9));
+      border-radius: 20px;
+      padding: 16px 18px;
+      border: 1px solid rgba(31,41,55,0.95);
+      box-shadow: 0 18px 40px rgba(15,23,42,0.8);
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .card p {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(55,65,81,0.9);
+      color: #cbd5f5;
+    }
+
+    .tag--soft {
+      color: var(--text-soft);
+      border-style: dashed;
+    }
+
+    .axis {
+      margin-top: 4px;
+      border-radius: 14px;
+      border: 1px solid rgba(55,65,81,0.9);
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.08), #020617 55%);
+      padding: 10px 12px;
+    }
+
+    .axis-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .axis-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .axis-scale {
+      font-size: 0.7rem;
+      color: var(--text-soft);
+    }
+
+    .axis-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .axis-chip {
+      font-size: 0.7rem;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(51,65,85,0.85);
+      background: rgba(15,23,42,0.95);
+      color: #e5e7eb;
+    }
+
+    .axis-chip--anchor {
+      border-color: rgba(56,189,248,0.85);
+      background: rgba(8,47,73,0.9);
+      color: #e0f2fe;
+    }
+
+    .axis-chip--middle {
+      border-style: dashed;
+      color: var(--text-soft);
+    }
+
+    .section-title {
+      margin: 28px 0 10px 0;
+      font-size: 1.1rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      margin-bottom: 14px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-bottom: 12px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56,189,248,0.18);
+    }
+
+    .legend-dot-soft {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: 1px dashed rgba(148,163,184,0.9);
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      border-top: 1px dashed rgba(55,65,81,0.8);
+      padding-top: 10px;
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 20px 14px 40px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>Team Virtues Map</h1>
+      <p class="subtitle">A visual synthesis of character patterns across the leadership team. This map is designed as a working canvas for conversation, not a diagnostic label.</p>
+      <div class="pill-row">
+        <span class="pill pill--accent">Virtues Lens</span>
+        <span class="pill">Character &amp; judgement under pressure</span>
+        <span class="pill">How we lead, relate &amp; decide</span>
+        <span class="pill">Golden mean &amp; calibration, not fixed traits</span>
+      </div>
+    </header>
+
+    <section>
+      <h2 class="section-title">1. Cluster Map &mdash; How the Team Naturally Shows Up</h2>
+      <p class="section-subtitle">Four broad character clusters. Most people sit across more than one, but tend to have a "home base" that shapes their default leadership style.</p>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>Cluster</h3>
+          <h2>Principled Drivers</h2>
+          <p>Anchor around justice, courage, excellence and conviction. Set standards, name hard truths, and push for movement when things stall.</p>
+          <div class="tag-row">
+            <span class="tag">Standards &amp; accountability</span>
+            <span class="tag">Ethical clarity</span>
+            <span class="tag">Bias to action</span>
+          </div>
+          <p style="margin-top:10px;font-size:0.8rem;color:var(--text-soft);">Team members who sit most strongly here tend to be those who naturally step into responsibility, hold firm views on what is right, and are comfortable with pressure.</p>
+        </article>
+
+        <article class="card">
+          <h3>Cluster</h3>
+          <h2>Compassionate Collaborators</h2>
+          <p>Anchor around compassion, friendliness, service and collaboration. Build trust, cohesion and psychological safety.</p>
+          <div class="tag-row">
+            <span class="tag">People-first orientation</span>
+            <span class="tag">Relational glue</span>
+            <span class="tag">Support &amp; inclusion</span>
+          </div>
+          <p style="margin-top:10px;font-size:0.8rem;color:var(--text-soft);">Those in this cluster are often the ones others seek out when they need to be heard, steadied or supported.</p>
+        </article>
+
+        <article class="card">
+          <h3>Cluster</h3>
+          <h2>Reflective Balancers</h2>
+          <p>Anchor around prudence, humility, open-mindedness and wisdom. Slow the system down just enough to improve judgement.</p>
+          <div class="tag-row">
+            <span class="tag">Context before action</span>
+            <span class="tag">Seeing multiple angles</span>
+            <span class="tag">Integrative thinking</span>
+          </div>
+          <p style="margin-top:10px;font-size:0.8rem;color:var(--text-soft);">They help the team avoid over-reaction and bring a more systemic, considered lens to complex questions.</p>
+        </article>
+
+        <article class="card">
+          <h3>Cluster</h3>
+          <h2>Quiet Achievers</h2>
+          <p>Anchor around moderation, contentment and acceptance. Provide steadiness, realism and sustainability.</p>
+          <div class="tag-row">
+            <span class="tag">Grounded &amp; steady</span>
+            <span class="tag">Realistic pacing</span>
+            <span class="tag">Sustainability</span>
+          </div>
+          <p style="margin-top:10px;font-size:0.8rem;color:var(--text-soft);">These colleagues often under-sell their contribution; they play a key role in preventing burnout and keeping perspective.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">2. Axes View &mdash; Where the Team Sits on Key Character Dimensions</h2>
+      <p class="section-subtitle">Each axis shows a simplified placement of names. The intent is to prompt conversation about balance and tension, not to pin people to one fixed point.</p>
+
+      <div class="legend">
+        <span><span class="legend-dot"></span> anchor / stronger tendency</span>
+        <span><span class="legend-dot-soft"></span> mid-zone / bridging tendency</span>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="axis">
+            <div class="axis-header">
+              <span class="axis-title">Action &larr;&rarr; Restraint</span>
+              <span class="axis-scale">From “move now” to “slow down and assess”</span>
+            </div>
+            <div class="axis-row">
+              <span class="axis-chip axis-chip--anchor">Karin</span>
+              <span class="axis-chip axis-chip--anchor">Greg</span>
+              <span class="axis-chip axis-chip--middle">Russell</span>
+              <span class="axis-chip">Jason</span>
+              <span class="axis-chip">Georgia-Mae</span>
+              <span class="axis-chip">Elijah</span>
+              <span class="axis-chip">Odetta</span>
+            </div>
+          </div>
+
+          <div class="axis" style="margin-top:10px;">
+            <div class="axis-header">
+              <span class="axis-title">Principle &larr;&rarr; Relationship</span>
+              <span class="axis-scale">From rule/standard-led to people/connection-led</span>
+            </div>
+            <div class="axis-row">
+              <span class="axis-chip axis-chip--anchor">Karin</span>
+              <span class="axis-chip axis-chip--anchor">Greg</span>
+              <span class="axis-chip axis-chip--middle">Russell</span>
+              <span class="axis-chip">Jason</span>
+              <span class="axis-chip">Georgia-Mae</span>
+              <span class="axis-chip">Elijah</span>
+              <span class="axis-chip">Odetta</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="axis">
+            <div class="axis-header">
+              <span class="axis-title">Structure &larr;&rarr; Flexibility</span>
+              <span class="axis-scale">From discipline &amp; consistency to adaptation &amp; flow</span>
+            </div>
+            <div class="axis-row">
+              <span class="axis-chip axis-chip--anchor">Karin</span>
+              <span class="axis-chip axis-chip--anchor">Greg</span>
+              <span class="axis-chip axis-chip--middle">Russell</span>
+              <span class="axis-chip">Jason</span>
+              <span class="axis-chip">Georgia-Mae</span>
+              <span class="axis-chip">Elijah</span>
+              <span class="axis-chip">Odetta</span>
+            </div>
+          </div>
+
+          <div class="axis" style="margin-top:10px;">
+            <div class="axis-header">
+              <span class="axis-title">Challenge &larr;&rarr; Harmony</span>
+              <span class="axis-scale">From direct challenge to preserving ease &amp; cohesion</span>
+            </div>
+            <div class="axis-row">
+              <span class="axis-chip axis-chip--anchor">Karin</span>
+              <span class="axis-chip axis-chip--anchor">Greg</span>
+              <span class="axis-chip axis-chip--middle">Russell</span>
+              <span class="axis-chip">Jason</span>
+              <span class="axis-chip">Georgia-Mae</span>
+              <span class="axis-chip">Elijah</span>
+              <span class="axis-chip">Odetta</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">3. Quick Reference &mdash; Team at a Glance</h2>
+      <p class="section-subtitle">Not a complete description of any person, but a shorthand for how each tends to lean in leadership moments.</p>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>Profile</h3>
+          <h2>Karin</h2>
+          <p>Principled, truth-telling, standards-oriented, with a strong sense of justice and responsibility for the whole.</p>
+          <div class="tag-row">
+            <span class="tag">Principled Driver</span>
+            <span class="tag--soft tag">Action bias</span>
+            <span class="tag--soft tag">Challenge voice</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Profile</h3>
+          <h2>Greg</h2>
+          <p>High standards, accountability and moral clarity; prefers clear expectations, excellence and follow-through.</p>
+          <div class="tag-row">
+            <span class="tag">Principled Driver</span>
+            <span class="tag--soft tag">Standards &amp; rigour</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Profile</h3>
+          <h2>Russell</h2>
+          <p>Balanced ethical and relational focus; integrates principle and empathy, often acting as a natural bridge.</p>
+          <div class="tag-row">
+            <span class="tag">Reflective Balancer</span>
+            <span class="tag--soft tag">Bridge between camps</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Profile</h3>
+          <h2>Georgia-Mae</h2>
+          <p>Patient, compassion-focused, collaborative and diplomatic; values context, people and sustainable pacing.</p>
+          <div class="tag-row">
+            <span class="tag">Compassionate Collaborator</span>
+            <span class="tag--soft tag">Quiet Achiever</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Profile</h3>
+          <h2>Elijah</h2>
+          <p>Flexible, reflective and curious; comfortable with ambiguity and adaptation, with a people-first lens.</p>
+          <div class="tag-row">
+            <span class="tag">Reflective Balancer</span>
+            <span class="tag--soft tag">Flexible Thinker</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Profile</h3>
+          <h2>Jason</h2>
+          <p>Temperate, collaborative, balanced between effort and moderation; relationally minded with a steady tone.</p>
+          <div class="tag-row">
+            <span class="tag">Compassionate Collaborator</span>
+            <span class="tag--soft tag">Temperate Partner</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Profile</h3>
+          <h2>Odetta</h2>
+          <p>Strong compassion and service orientation; friendly, reflective and flexible, with a clear people-first instinct.</p>
+          <div class="tag-row">
+            <span class="tag">Compassionate Guide</span>
+            <span class="tag--soft tag">Relational anchor</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">4. How to Use This Canvas</h2>
+      <p class="section-subtitle">This is a conversation tool for Karin and the team to explore balance, tension and opportunity.</p>
+      <div class="card">
+        <p style="font-size:0.85rem;line-height:1.5;color:var(--text-soft);">
+          &bull; Treat placements as starting points, not labels.<br>
+          &bull; Ask: where does this feel accurate, and where doesn’t it?<br>
+          &bull; Use the axes to explore predictable tensions (e.g. principle vs relationship, action vs restraint).<br>
+          &bull; Look for deliberate pairing opportunities &mdash; who balances whom, and on what?<br>
+          &bull; Use the cluster language in live decision-making (e.g. “Can we hear our Reflective Balancers for a moment?”).
+        </p>
+      </div>
+    </section>
+
+    <p class="footer-note">Working draft &mdash; ideal for print-out or screen-sharing during a team session. Adjust placements as people reflect and the conversation evolves.</p>
+  </main>
+</body>
+</html>
